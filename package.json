@@ -1,0 +1,11 @@
+{
+  "name": "min4-nara-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tema Blogger MIN 4 Nagan Raya — navbar hijau, background putih, font Outfit",
+  "scripts": {
+    "build": "node build.js",
+    "build:dev": "node build.js --dev",
+    "preview": "node scripts/preview.js"
+  }
+}

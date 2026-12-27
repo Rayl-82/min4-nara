@@ -1,0 +1,38 @@
+# Backup template Blogger lama (jangan di-upload ke GitHub)
+original-template/
+
+# Hasil build lokal (upload dist/theme.xml ke Blogger dari komputer)
+dist/
+
+# Dependencies & environment
+node_modules/
+.env
+.env.*
+
+# File/folder AI & agent lokal
+.agents/
+.agent/
+.gemini/
+.claude/
+.codex/
+.cursor/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Logs & file sementara
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+tmp/

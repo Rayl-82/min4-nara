@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:view.title.escaped/></title>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- Fonts: Bricolage Grotesque (Headlines) dan Atkinson Hyperlegible (Body, Menu, Buttons) -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;display=swap' rel='stylesheet'/>
+
+  <!-- Skin wajib Blogger (tepat satu). Variabel untuk Theme Designer + fallback dasar -->
+  <b:skin version='1.3.3'><![CDATA[
+/*
+<Group description="Palet Warna">
+  <Variable name="color.giok.hitam" description="Giok Hitam (Teks Utama &amp; Footer)" type="color" default="#08251E" value="#08251E"/>
+  <Variable name="color.giok" description="Giok (Aksen Utama)" type="color" default="#16836A" value="#16836A"/>
+  <Variable name="color.kunyit" description="Kunyit (CTA &amp; Sorotan)" type="color" default="#FFC21C" value="#FFC21C"/>
+  <Variable name="color.kapur" description="Kapur (Latar Belakang)" type="color" default="#F5FAF8" value="#F5FAF8"/>
+</Group>
+<Group description="Tipografi">
+  <Variable name="font.heading" description="Font Headline" type="font" default="normal 700 32px Bricolage Grotesque, sans-serif" value="normal 700 32px Bricolage Grotesque, sans-serif"/>
+  <Variable name="font.body" description="Font Isi" type="font" default="normal 400 16px Atkinson Hyperlegible, sans-serif" value="normal 400 16px Atkinson Hyperlegible, sans-serif"/>
+</Group>
+*/
+html{scroll-behavior:smooth}
+body{margin:0;background:#F5FAF8;color:#08251E;font-family:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.65}
+a{color:#16836A;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;font-weight:700}
+]]></b:skin>
+
+  <b:template-skin><![CDATA[
+    body#layout .container { width: 100%; }
+    body#layout .site-header { position: static; background: #08251E; }
+    body#layout .hero-carousel, body#layout .nav-backdrop { display: none; }
+    body#layout .main-wrap, body#layout .site-footer { display: block; }
+  ]]></b:template-skin>
+
+  <!-- BUILD:CSS -->
+</head>
+<body>
+  <b:class cond='data:view.isHomepage' name='homepage-view'/>
+  <b:class cond='data:view.isHomepage' name='has-hero'/>
+  <b:class cond='data:view.isSingleItem' name='item-view'/>
+  <a class='skip-link' href='#content'>Lewati ke konten</a>
+
+  <!-- ========== NAVBAR (menyatu di atas carousel saat awal, terlepas saat di-scroll) ========== -->
+  <header class='site-header' id='siteHeader'>
+    <div class='container navbar'>
+      <a aria-label='Beranda MIN 4 Nagan Raya' class='brand' expr:href='data:blog.homepageUrl'>
+        <span class='brand-mark'>M4</span>
+        <span class='brand-text'>
+          <span class='brand-title'>MIN 4 Nagan Raya</span>
+          <span class='brand-sub'>Madrasah Ibtidaiyah Negeri</span>
+        </span>
+      </a>
+
+      <nav aria-label='Navigasi utama' class='main-nav' id='mainNav'>
+        <div class='drawer-head'>
+          <span class='drawer-title'>Menu</span>
+          <button aria-label='Tutup menu' class='icon-btn drawer-close' type='button'>
+            <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M18 6L6 18M6 6l12 12'/></svg>
+          </button>
+        </div>
+
+        <ul class='nav-list'>
+          <li class='has-drop'>
+            <button aria-expanded='false' class='nav-link drop-trigger' type='button'>
+              <span>Tentang</span>
+              <svg aria-hidden='true' class='chev' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M6 9l6 6 6-6'/></svg>
+            </button>
+            <div class='dropdown'>
+              <a expr:href='data:blog.homepageUrl + "p/profil.html"'>Profil Sekolah</a>
+              <a expr:href='data:blog.homepageUrl + "p/struktur-organisasi.html"'>Struktur Organisasi</a>
+            </div>
+          </li>
+
+          <li class='has-drop'>
+            <button aria-expanded='false' class='nav-link drop-trigger' type='button'>
+              <span>Akademik</span>
+              <svg aria-hidden='true' class='chev' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M6 9l6 6 6-6'/></svg>
+            </button>
+            <div class='dropdown'>
+              <a expr:href='data:blog.homepageUrl + "p/akademik.html"'>Program Akademik</a>
+              <a expr:href='data:blog.homepageUrl + "p/prestasi.html"'>Prestasi</a>
+              <a expr:href='data:blog.homepageUrl + "p/ekstrakurikuler.html"'>Ekstrakurikuler</a>
+              <a expr:href='data:blog.homepageUrl + "p/download.html"'>Kerjasama</a>
+            </div>
+          </li>
+
+          <li><a class='nav-link' expr:href='data:blog.homepageUrl + "p/berita.html"'>Berita</a></li>
+          <li><a class='nav-link' expr:href='data:blog.homepageUrl + "p/galeri.html"'>Galeri</a></li>
+        </ul>
+
+        <!-- Search bar di dalam drawer untuk mobile -->
+        <form class='nav-search mobile-search' expr:action='data:blog.searchUrl' method='get' role='search'>
+          <label class='sr-only' for='searchInputMobile'>Cari berita dan pengumuman</label>
+          <svg aria-hidden='true' class='search-icon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>
+          <input autocomplete='off' id='searchInputMobile' name='q' placeholder='Cari berita...' type='search'/>
+        </form>
+
+        <a class='btn btn-cta mobile-cta' href='#kontak'>Kontak</a>
+      </nav>
+
+      <div class='nav-actions'>
+        <form class='nav-search desktop-search' expr:action='data:blog.searchUrl' method='get' role='search'>
+          <label class='sr-only' for='searchInputDesktop'>Cari berita dan pengumuman</label>
+          <svg aria-hidden='true' class='search-icon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>
+          <input autocomplete='off' id='searchInputDesktop' name='q' placeholder='Cari...' type='search'/>
+          <button aria-label='Jalankan pencarian' class='search-submit' type='submit'>
+            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M5 12h14M13 6l6 6-6 6'/></svg>
+          </button>
+        </form>
+
+        <a class='btn btn-cta desktop-cta' href='#kontak'>Kontak</a>
+
+        <button aria-controls='mainNav' aria-expanded='false' aria-label='Buka menu' class='icon-btn nav-toggle' type='button'>
+          <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h16'/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class='nav-backdrop'/>
+
+  <main id='content'>
+    <b:if cond='data:view.isHomepage'>
+      <!-- ========== HERO CAROUSEL (tambah/hapus .carousel-slide, dot diamond otomatis menyesuaikan) ========== -->
+      <section aria-label='Sorotan MIN 4 Nagan Raya' aria-roledescription='carousel' class='hero-carousel' id='heroCarousel'>
+        <div class='carousel-track'>
+          <!-- Slide 1: Spanduk asli MIN 4 Nagan Raya -->
+          <article aria-roledescription='slide' class='carousel-slide is-active slide-bg-1'>
+            <img alt='Spanduk MIN 4 Nagan Raya' class='slide-img' decoding='async' fetchpriority='high' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPzNr46rPHlggaw00_cxqozxsXRmyn0jqs8pcj760eUz0_fcks_l28pmqvmnEB2iRV7xaapXoYQ1wnNkv92oEhN0B_BCgLr-6UYL0KPmnqhrDyvinGpTz7cniUb3dWmgN9kMltzx0JGaFrc0Tis9S9pdjIW9VtZ114GVtStIZJXbsVuMkElk04M00xJ9Q/s2048/Spanduk%20Blog%20MIN%204%20Nagan%20Raya.png'/>
+            <div class='slide-scrim'/>
+            <div class='container slide-content'>
+              <h1>Madrasah Ibtidaiyah Negeri 4 Nagan Raya</h1>
+              <p>Pendidikan dasar madrasah yang memadukan ilmu pengetahuan, akhlak mulia, dan pembinaan prestasi siswa.</p>
+              <div class='slide-actions'>
+                <a class='btn btn-cta' expr:href='data:blog.homepageUrl + "p/profil.html"'>Kenali Sekolah</a>
+                <a class='btn btn-outline-light' expr:href='data:blog.homepageUrl + "p/berita.html"'>Berita Terbaru</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 2: Placeholder (ganti src dengan foto kegiatan belajar) -->
+          <article aria-roledescription='slide' class='carousel-slide slide-bg-2'>
+            <img alt='Kegiatan belajar mengajar di kelas' class='slide-img' decoding='async' loading='lazy' src='https://placehold.co/1920x1080/0d3b30/F5FAF8?text=Foto+Kegiatan+Belajar'/>
+            <div class='slide-scrim'/>
+            <div class='container slide-content'>
+              <h2>Belajar Aktif dan Terarah di Setiap Kelas</h2>
+              <p>Kurikulum madrasah mendukung literasi, numerasi, serta pembiasaan ibadah sejak dini.</p>
+              <div class='slide-actions'>
+                <a class='btn btn-cta' expr:href='data:blog.homepageUrl + "p/akademik.html"'>Program Akademik</a>
+                <a class='btn btn-outline-light' expr:href='data:blog.homepageUrl + "p/struktur-organisasi.html"'>Struktur Organisasi</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 3: Placeholder (ganti src dengan foto prestasi siswa) -->
+          <article aria-roledescription='slide' class='carousel-slide slide-bg-3'>
+            <img alt='Siswa berprestasi MIN 4 Nagan Raya' class='slide-img' decoding='async' loading='lazy' src='https://placehold.co/1920x1080/16836A/F5FAF8?text=Foto+Prestasi+%26+Ekstrakurikuler'/>
+            <div class='slide-scrim'/>
+            <div class='container slide-content'>
+              <h2>Prestasi Siswa dan Ekstrakurikuler</h2>
+              <p>Wadah pengembangan bakat akademik, seni, olahraga, dan keagamaan bersama pembina berpengalaman.</p>
+              <div class='slide-actions'>
+                <a class='btn btn-cta' expr:href='data:blog.homepageUrl + "p/prestasi.html"'>Lihat Prestasi</a>
+                <a class='btn btn-outline-light' expr:href='data:blog.homepageUrl + "p/ekstrakurikuler.html"'>Ekstrakurikuler</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 4: Placeholder (ganti src dengan foto galeri atau kerjasama) -->
+          <article aria-roledescription='slide' class='carousel-slide slide-bg-4'>
+            <img alt='Dokumentasi dan mitra MIN 4 Nagan Raya' class='slide-img' decoding='async' loading='lazy' src='https://placehold.co/1920x1080/08251E/FFC21C?text=Foto+Galeri+%26+Kerjasama'/>
+            <div class='slide-scrim'/>
+            <div class='container slide-content'>
+              <h2>Galeri Kegiatan dan Mitra Madrasah</h2>
+              <p>Dokumentasi momen penting sekolah serta kolaborasi bersama orang tua dan lembaga mitra.</p>
+              <div class='slide-actions'>
+                <a class='btn btn-cta' expr:href='data:blog.homepageUrl + "p/galeri.html"'>Buka Galeri</a>
+                <a class='btn btn-outline-light' expr:href='data:blog.homepageUrl + "p/download.html"'>Kerjasama</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Arrow navigasi kiri dan kanan (muncul saat hover carousel) -->
+        <button aria-label='Slide sebelumnya' class='carousel-arrow carousel-prev' type='button'>
+          <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M15 18l-6-6 6-6'/></svg>
+        </button>
+        <button aria-label='Slide berikutnya' class='carousel-arrow carousel-next' type='button'>
+          <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M9 6l6 6-6 6'/></svg>
+        </button>
+
+        <!-- Dot navigasi berbentuk diamond dengan rounded corner (diisi otomatis oleh JS) -->
+        <div class='carousel-controls'>
+          <div aria-label='Pilih slide' class='carousel-dots' role='tablist'/>
+          <span aria-live='polite' class='carousel-counter'>01 / 04</span>
+        </div>
+      </section>
+    </b:if>
+
+    <!-- ========== KONTEN UTAMA (Blogger Widget Blog1) ========== -->
+    <div class='main-wrap'>
+      <div class='container'>
+        <b:section class='main-section' id='main' name='Konten Utama' showaddelement='false'>
+          <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+              <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+              <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+              <b:widget-setting name='showAuthor'>false</b:widget-setting>
+              <b:widget-setting name='showLabels'>true</b:widget-setting>
+              <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+            </b:widget-settings>
+
+            <b:includable id='main'>
+              <b:if cond='data:view.isSearch'>
+                <div class='section-head'>
+                  <div>
+                    <h1 class='section-title'>Hasil pencarian</h1>
+                    <p class='section-sub'>Menampilkan hasil untuk &quot;<data:view.search.query/>&quot;</p>
+                  </div>
+                  <a class='section-link' expr:href='data:blog.homepageUrl'>Kembali ke beranda</a>
+                </div>
+              <b:else/>
+                <b:if cond='data:view.isLabelSearch'>
+                  <div class='section-head'>
+                    <div>
+                      <h1 class='section-title'><data:view.search.label/></h1>
+                      <p class='section-sub'>Kumpulan tulisan berdasarkan topik ini</p>
+                    </div>
+                  </div>
+                <b:else/>
+                  <b:if cond='data:view.isHomepage'>
+                    <div class='section-head'>
+                      <div>
+                        <h2 class='section-title'>Berita &amp; Pengumuman Terbaru</h2>
+                        <p class='section-sub'>Informasi akademik, agenda, dan kegiatan MIN 4 Nagan Raya</p>
+                      </div>
+                      <a class='section-link' expr:href='data:blog.homepageUrl + "p/berita.html"'>
+                        <span>Semua berita</span>
+                        <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M5 12h14M13 6l6 6-6 6'/></svg>
+                      </a>
+                    </div>
+                  </b:if>
+                </b:if>
+              </b:if>
+
+              <b:if cond='data:view.isSingleItem'>
+                <b:include name='post'/>
+              <b:else/>
+                <b:include name='postList'/>
+              </b:if>
+              <b:include name='nextprev'/>
+            </b:includable>
+
+            <b:includable id='postList'>
+              <b:if cond='data:posts.any'>
+                <div class='post-grid'>
+                  <b:loop values='data:posts' var='post'>
+                    <article class='post-card'>
+                      <b:if cond='data:post.featuredImage'>
+                        <a class='post-thumb is-loading' expr:href='data:post.url'>
+                          <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, "16:9")' loading='lazy'/>
+                        </a>
+                      </b:if>
+                      <div class='post-card-body'>
+                        <div class='post-meta'><time expr:datetime='data:post.date.iso8601'><data:post.date/></time></div>
+                        <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+                        <p class='post-snippet'><data:post.snippet/></p>
+                        <a class='read-more' expr:href='data:post.url'>
+                          <span>Baca selengkapnya</span>
+                          <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M5 12h14M13 6l6 6-6 6'/></svg>
+                        </a>
+                      </div>
+                    </article>
+                  </b:loop>
+                </div>
+              <b:else/>
+                <div class='empty-state'>
+                  <h2>Belum ada tulisan</h2>
+                  <p>Tidak ada konten yang cocok saat ini. Coba kata kunci lain atau kembali ke beranda.</p>
+                </div>
+              </b:if>
+            </b:includable>
+
+            <b:includable id='post'>
+              <b:loop values='data:posts' var='post'>
+                <article class='single-post'>
+                  <div class='post-meta'><time expr:datetime='data:post.date.iso8601'><data:post.date/></time></div>
+                  <h1 class='post-title'><data:post.title/></h1>
+                  <b:if cond='data:post.labels.any'>
+                    <div class='post-labels'>
+                      <b:loop values='data:post.labels' var='label'>
+                        <a class='label-chip' expr:href='data:label.url'><data:label.name/></a>
+                      </b:loop>
+                    </div>
+                  </b:if>
+                  <div class='post-body'><data:post.body/></div>
+                  <b:if cond='data:view.isPost'>
+                    <b:include name='commentPicker'/>
+                  </b:if>
+                </article>
+              </b:loop>
+            </b:includable>
+
+            <b:includable id='commentPicker'>
+              <b:if cond='data:post.allowComments'>
+                <section class='comments' id='comments'>
+                  <h2>Komentar</h2>
+                  <b:if cond='data:post.comments.any'>
+                    <div class='comments-list'>
+                      <b:loop values='data:post.comments' var='comment'>
+                        <div class='comment-item'>
+                          <div class='comment-author'><data:comment.author/></div>
+                          <div class='comment-body'><data:comment.body/></div>
+                        </div>
+                      </b:loop>
+                    </div>
+                  </b:if>
+                  <b:if cond='data:post.commentFormIframeSrc'>
+                    <iframe allowtransparency='true' class='comment-form' expr:src='data:post.commentFormIframeSrc' frameborder='0' scrolling='no' title='Form Komentar'/>
+                  </b:if>
+                </section>
+              </b:if>
+            </b:includable>
+
+            <b:includable id='nextprev'>
+              <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+                <nav aria-label='Navigasi halaman' class='pager'>
+                  <b:if cond='data:newerPageUrl'>
+                    <a expr:href='data:newerPageUrl'>
+                      <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M19 12H5M11 6l-6 6 6 6'/></svg>
+                      <span>Lebih baru</span>
+                    </a>
+                  <b:else/>
+                    <span/>
+                  </b:if>
+                  <b:if cond='data:olderPageUrl'>
+                    <a expr:href='data:olderPageUrl'>
+                      <span>Lebih lama</span>
+                      <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M5 12h14M13 6l6 6-6 6'/></svg>
+                    </a>
+                  </b:if>
+                </nav>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER / KONTAK ========== -->
+  <footer class='site-footer' id='kontak'>
+    <div class='container footer-grid'>
+      <div class='footer-brand-col'>
+        <div class='footer-brand'>
+          <span class='brand-mark'>M4</span>
+          <div>
+            <h3>MIN 4 Nagan Raya</h3>
+            <p class='footer-tagline'>Madrasah Ibtidaiyah Negeri</p>
+          </div>
+        </div>
+        <p class='footer-desc'>Membangun generasi berilmu, berakhlak, dan berprestasi di Kabupaten Nagan Raya, Aceh.</p>
+      </div>
+
+      <div>
+        <h3>Tautan</h3>
+        <ul class='footer-links'>
+          <li><a expr:href='data:blog.homepageUrl + "p/profil.html"'>Profil Sekolah</a></li>
+          <li><a expr:href='data:blog.homepageUrl + "p/struktur-organisasi.html"'>Struktur Organisasi</a></li>
+          <li><a expr:href='data:blog.homepageUrl + "p/akademik.html"'>Program Akademik</a></li>
+          <li><a expr:href='data:blog.homepageUrl + "p/prestasi.html"'>Prestasi</a></li>
+          <li><a expr:href='data:blog.homepageUrl + "p/ekstrakurikuler.html"'>Ekstrakurikuler</a></li>
+          <li><a expr:href='data:blog.homepageUrl + "p/download.html"'>Kerjasama</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Kontak</h3>
+        <ul class='footer-contact'>
+          <li>
+            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/><circle cx='12' cy='10' r='3'/></svg>
+            <span>Jl. Placeholder No. 01, Nagan Raya, Aceh</span>
+          </li>
+          <li>
+            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><rect height='16' rx='2' width='20' x='2' y='4'/><path d='M22 6l-10 7L2 6'/></svg>
+            <a href='mailto:info@min4naganraya.sch.id'>info@min4naganraya.sch.id</a>
+          </li>
+          <li>
+            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/></svg>
+            <span class='num'>0800-0000-0000</span>
+          </li>
+          <li>
+            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>
+            <span class='num'>Senin–Sabtu, 07.30–13.30 WIB</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class='container' id='footer_widgets'>
+      <b:section id='footer' name='Footer' showaddelement='true'>
+        <b:widget id='Attribution1' locked='false' title='' type='Attribution' visible='false'/>
+      </b:section>
+    </div>
+
+    <div class='container footer-bottom'>
+      <span class='num'>&#169; <span id='year'>2026</span> MIN 4 Nagan Raya</span>
+      <span>Situs resmi madrasah</span>
+    </div>
+  </footer>
+
+  <!-- BUILD:JS -->
+</body>
+</html>
