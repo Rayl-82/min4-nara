@@ -682,6 +682,33 @@ body.has-hero .site-header:not(.scrolled) .nav-toggle:hover {
 
 #footer_widgets:empty { display: none; }
 #footer_widgets .widget { margin: 12px 0; }
+
+/* Sembunyikan widget bawaan Blogger yang tersisa saat restore tema (tetap terlihat di Tata Letak) */
+body:not(#layout) .widget.Header,
+body:not(#layout) .widget.PageList,
+body:not(#layout) .widget.Profile,
+body:not(#layout) .widget.BlogSearch,
+body:not(#layout) .widget.BlogArchive,
+body:not(#layout) .widget.FeaturedPost,
+body:not(#layout) .widget.PopularPosts,
+body:not(#layout) .widget.Label,
+body:not(#layout) .widget.ReportAbuse,
+body:not(#layout) .widget.Attribution,
+body:not(#layout) .widget.AdSense,
+body:not(#layout) #Header1,
+body:not(#layout) #PageList1,
+body:not(#layout) #Profile1,
+body:not(#layout) #BlogSearch1,
+body:not(#layout) #BlogArchive1,
+body:not(#layout) #FeaturedPost1,
+body:not(#layout) #PopularPosts1,
+body:not(#layout) #Label1,
+body:not(#layout) #ReportAbuse1,
+body:not(#layout) #Attribution1,
+body:not(#layout) #AdSense1,
+body:not(#layout) #footer_widgets {
+  display: none !important;
+}
 .footer-bottom {
   border-top: 1px solid rgba(245, 250, 248, 0.14);
   padding: 20px 0;

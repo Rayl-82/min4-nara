@@ -30,6 +30,29 @@ body{margin:0;background:#F5FAF8;color:#08251E;font-family:'Atkinson Hyperlegibl
 a{color:#16836A;text-decoration:none}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;font-weight:700}
+body:not(#layout) .widget.Header,
+body:not(#layout) .widget.PageList,
+body:not(#layout) .widget.Profile,
+body:not(#layout) .widget.BlogSearch,
+body:not(#layout) .widget.BlogArchive,
+body:not(#layout) .widget.FeaturedPost,
+body:not(#layout) .widget.PopularPosts,
+body:not(#layout) .widget.Label,
+body:not(#layout) .widget.ReportAbuse,
+body:not(#layout) .widget.Attribution,
+body:not(#layout) .widget.AdSense,
+body:not(#layout) #Header1,
+body:not(#layout) #PageList1,
+body:not(#layout) #Profile1,
+body:not(#layout) #BlogSearch1,
+body:not(#layout) #BlogArchive1,
+body:not(#layout) #FeaturedPost1,
+body:not(#layout) #PopularPosts1,
+body:not(#layout) #Label1,
+body:not(#layout) #ReportAbuse1,
+body:not(#layout) #Attribution1,
+body:not(#layout) #AdSense1,
+body:not(#layout) #footer_widgets{display:none!important}
 ]]></b:skin>
 
   <b:template-skin><![CDATA[
@@ -405,7 +428,7 @@ h1,h2,h3,h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1
     </div>
 
     <div class='container' id='footer_widgets'>
-      <b:section id='footer' name='Footer' showaddelement='true'>
+      <b:section id='footer' name='Footer' showaddelement='false'>
         <b:widget id='Attribution1' locked='false' title='' type='Attribution' visible='false'/>
       </b:section>
     </div>
