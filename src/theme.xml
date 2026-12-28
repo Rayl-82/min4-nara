@@ -74,7 +74,7 @@ body:not(#layout) #footer_widgets{display:none!important}
   <header class='site-header' id='siteHeader'>
     <div class='container navbar'>
       <a aria-label='Beranda MIN 4 Nagan Raya' class='brand' expr:href='data:blog.homepageUrl'>
-        <span class='brand-mark'>M4</span>
+        <img alt='Logo MIN 4 Nagan Raya' class='brand-logo' height='42' src='__LOGO_URL__' width='42'/>
         <span class='brand-text'>
           <span class='brand-title'>MIN 4 Nagan Raya</span>
           <span class='brand-sub'>Madrasah Ibtidaiyah Negeri</span>
@@ -90,6 +90,11 @@ body:not(#layout) #footer_widgets{display:none!important}
         </div>
 
         <ul class='nav-list'>
+          <li>
+            <b:class cond='data:view.isHomepage' name='active'/>
+            <a class='nav-link' expr:href='data:blog.homepageUrl'>Beranda</a>
+          </li>
+
           <li class='has-drop'>
             <button aria-expanded='false' class='nav-link drop-trigger' type='button'>
               <span>Tentang</span>
@@ -153,75 +158,56 @@ body:not(#layout) #footer_widgets{display:none!important}
       <!-- ========== HERO CAROUSEL (tambah/hapus .carousel-slide, dot diamond otomatis menyesuaikan) ========== -->
       <section aria-label='Sorotan MIN 4 Nagan Raya' aria-roledescription='carousel' class='hero-carousel' id='heroCarousel'>
         <div class='carousel-track'>
-          <!-- Slide 1: Spanduk asli MIN 4 Nagan Raya -->
-          <article aria-roledescription='slide' class='carousel-slide is-active slide-bg-1'>
-            <img alt='Spanduk MIN 4 Nagan Raya' class='slide-img' decoding='async' fetchpriority='high' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPzNr46rPHlggaw00_cxqozxsXRmyn0jqs8pcj760eUz0_fcks_l28pmqvmnEB2iRV7xaapXoYQ1wnNkv92oEhN0B_BCgLr-6UYL0KPmnqhrDyvinGpTz7cniUb3dWmgN9kMltzx0JGaFrc0Tis9S9pdjIW9VtZ114GVtStIZJXbsVuMkElk04M00xJ9Q/s2048/Spanduk%20Blog%20MIN%204%20Nagan%20Raya.png'/>
-            <div class='slide-scrim'/>
-            <div class='container slide-content'>
-              <h1>Madrasah Ibtidaiyah Negeri 4 Nagan Raya</h1>
-              <p>Pendidikan dasar madrasah yang memadukan ilmu pengetahuan, akhlak mulia, dan pembinaan prestasi siswa.</p>
-              <div class='slide-actions'>
-                <a class='btn btn-cta' expr:href='data:blog.homepageUrl + "p/profil.html"'>Kenali Sekolah</a>
-                <a class='btn btn-outline-light' expr:href='data:blog.homepageUrl + "p/berita.html"'>Berita Terbaru</a>
-              </div>
-            </div>
+          <article aria-roledescription='slide' class='carousel-slide is-active'>
+            <img alt='Foto bersama dewan guru MIN 4 Nagan Raya' class='slide-img slide-pos-1' decoding='async' fetchpriority='high' src='__ASSETS_URL__/images/carousel/carousel1.jpeg'/>
           </article>
+          <article aria-roledescription='slide' class='carousel-slide'>
+            <img alt='Siswa MIN 4 Nagan Raya memegang rapor dan piala' class='slide-img slide-pos-2' decoding='async' loading='lazy' src='__ASSETS_URL__/images/carousel/carousel2.jpeg'/>
+          </article>
+          <article aria-roledescription='slide' class='carousel-slide'>
+            <img alt='Upacara bendera di halaman MIN 4 Nagan Raya' class='slide-img slide-pos-3' decoding='async' loading='lazy' src='__ASSETS_URL__/images/carousel/carousel3.jpeg'/>
+          </article>
+          <article aria-roledescription='slide' class='carousel-slide'>
+            <img alt='Apel pagi siswa dan guru MIN 4 Nagan Raya' class='slide-img slide-pos-4' decoding='async' loading='lazy' src='__ASSETS_URL__/images/carousel/carousel4.jpeg'/>
+          </article>
+          <article aria-roledescription='slide' class='carousel-slide'>
+            <img alt='Kegiatan mengaji bersama siswa MIN 4 Nagan Raya' class='slide-img slide-pos-5' decoding='async' loading='lazy' src='__ASSETS_URL__/images/carousel/carousel5.jpeg'/>
+          </article>
+          <article aria-roledescription='slide' class='carousel-slide'>
+            <img alt='Kegiatan asesmen siswa bersama guru MIN 4 Nagan Raya' class='slide-img slide-pos-6' decoding='async' loading='lazy' src='__ASSETS_URL__/images/carousel/carousel6.jpeg'/>
+          </article>
+          <article aria-roledescription='slide' class='carousel-slide'>
+            <img alt='Silaturahmi dan tamu di ruang kepala MIN 4 Nagan Raya' class='slide-img slide-pos-7' decoding='async' loading='lazy' src='__ASSETS_URL__/images/carousel/carousel7.jpeg'/>
+          </article>
+          <article aria-roledescription='slide' class='carousel-slide'>
+            <img alt='Siswa bersalaman dengan guru di gerbang MIN 4 Nagan Raya' class='slide-img slide-pos-8' decoding='async' loading='lazy' src='__ASSETS_URL__/images/carousel/carousel8.jpeg'/>
+          </article>
+        </div>
 
-          <!-- Slide 2: Placeholder (ganti src dengan foto kegiatan belajar) -->
-          <article aria-roledescription='slide' class='carousel-slide slide-bg-2'>
-            <img alt='Kegiatan belajar mengajar di kelas' class='slide-img' decoding='async' loading='lazy' src='https://placehold.co/1920x1080/0d3b30/F5FAF8?text=Foto+Kegiatan+Belajar'/>
-            <div class='slide-scrim'/>
-            <div class='container slide-content'>
-              <h2>Belajar Aktif dan Terarah di Setiap Kelas</h2>
-              <p>Kurikulum madrasah mendukung literasi, numerasi, serta pembiasaan ibadah sejak dini.</p>
-              <div class='slide-actions'>
-                <a class='btn btn-cta' expr:href='data:blog.homepageUrl + "p/akademik.html"'>Program Akademik</a>
-                <a class='btn btn-outline-light' expr:href='data:blog.homepageUrl + "p/struktur-organisasi.html"'>Struktur Organisasi</a>
-              </div>
+        <!-- Scrim + tulisan statis (tidak ikut berganti saat slide bergeser) -->
+        <div class='slide-scrim'/>
+        <div class='carousel-overlay'>
+          <div class='container slide-content'>
+            <h1>Madrasah Ibtidaiyah<br/>Negeri 4 Nagan Raya</h1>
+            <p>Madrasah Lebih baik, Lebih Baik Madrasah</p>
+            <div class='slide-actions'>
+              <a class='btn btn-cta' expr:href='data:blog.homepageUrl + "p/profil.html"'>Kenali Sekolah</a>
+              <a class='btn btn-outline-light' expr:href='data:blog.homepageUrl + "p/berita.html"'>Berita Terbaru</a>
             </div>
-          </article>
-
-          <!-- Slide 3: Placeholder (ganti src dengan foto prestasi siswa) -->
-          <article aria-roledescription='slide' class='carousel-slide slide-bg-3'>
-            <img alt='Siswa berprestasi MIN 4 Nagan Raya' class='slide-img' decoding='async' loading='lazy' src='https://placehold.co/1920x1080/16836A/F5FAF8?text=Foto+Prestasi+%26+Ekstrakurikuler'/>
-            <div class='slide-scrim'/>
-            <div class='container slide-content'>
-              <h2>Prestasi Siswa dan Ekstrakurikuler</h2>
-              <p>Wadah pengembangan bakat akademik, seni, olahraga, dan keagamaan bersama pembina berpengalaman.</p>
-              <div class='slide-actions'>
-                <a class='btn btn-cta' expr:href='data:blog.homepageUrl + "p/prestasi.html"'>Lihat Prestasi</a>
-                <a class='btn btn-outline-light' expr:href='data:blog.homepageUrl + "p/ekstrakurikuler.html"'>Ekstrakurikuler</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Slide 4: Placeholder (ganti src dengan foto galeri atau kerjasama) -->
-          <article aria-roledescription='slide' class='carousel-slide slide-bg-4'>
-            <img alt='Dokumentasi dan mitra MIN 4 Nagan Raya' class='slide-img' decoding='async' loading='lazy' src='https://placehold.co/1920x1080/08251E/FFC21C?text=Foto+Galeri+%26+Kerjasama'/>
-            <div class='slide-scrim'/>
-            <div class='container slide-content'>
-              <h2>Galeri Kegiatan dan Mitra Madrasah</h2>
-              <p>Dokumentasi momen penting sekolah serta kolaborasi bersama orang tua dan lembaga mitra.</p>
-              <div class='slide-actions'>
-                <a class='btn btn-cta' expr:href='data:blog.homepageUrl + "p/galeri.html"'>Buka Galeri</a>
-                <a class='btn btn-outline-light' expr:href='data:blog.homepageUrl + "p/download.html"'>Kerjasama</a>
-              </div>
-            </div>
-          </article>
+          </div>
         </div>
 
         <!-- Arrow navigasi kiri dan kanan (muncul saat hover carousel) -->
         <button aria-label='Slide sebelumnya' class='carousel-arrow carousel-prev' type='button'>
-          <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M15 18l-6-6 6-6'/></svg>
+          <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' viewBox='0 0 24 24'><path d='M15 18l-6-6 6-6'/></svg>
         </button>
         <button aria-label='Slide berikutnya' class='carousel-arrow carousel-next' type='button'>
-          <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M9 6l6 6-6 6'/></svg>
+          <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' viewBox='0 0 24 24'><path d='M9 6l6 6-6 6'/></svg>
         </button>
 
         <!-- Dot navigasi berbentuk diamond dengan rounded corner (diisi otomatis oleh JS) -->
         <div class='carousel-controls'>
           <div aria-label='Pilih slide' class='carousel-dots' role='tablist'/>
-          <span aria-live='polite' class='carousel-counter'>01 / 04</span>
         </div>
       </section>
     </b:if>
@@ -383,13 +369,10 @@ body:not(#layout) #footer_widgets{display:none!important}
     <div class='container footer-grid'>
       <div class='footer-brand-col'>
         <div class='footer-brand'>
-          <span class='brand-mark'>M4</span>
-          <div>
-            <h3>MIN 4 Nagan Raya</h3>
-            <p class='footer-tagline'>Madrasah Ibtidaiyah Negeri</p>
-          </div>
+          <img alt='Logo MIN 4 Nagan Raya' class='brand-logo' height='44' src='__LOGO_URL__' width='44'/>
+          <h3>MIN 4 Nagan Raya</h3>
         </div>
-        <p class='footer-desc'>Membangun generasi berilmu, berakhlak, dan berprestasi di Kabupaten Nagan Raya, Aceh.</p>
+        <p class='footer-desc'>Informasi, Berita, Kegiatan, Prestasi, dan Dokumentasi MIN 4 Nagan Raya.</p>
       </div>
 
       <div>
@@ -409,19 +392,15 @@ body:not(#layout) #footer_widgets{display:none!important}
         <ul class='footer-contact'>
           <li>
             <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/><circle cx='12' cy='10' r='3'/></svg>
-            <span>Jl. Placeholder No. 01, Nagan Raya, Aceh</span>
+            <span>Jl. Nasional Jeuram&#8211;Beutong, Keude Neulop, Seunagan Timur, Nagan Raya</span>
           </li>
           <li>
             <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><rect height='16' rx='2' width='20' x='2' y='4'/><path d='M22 6l-10 7L2 6'/></svg>
-            <a href='mailto:info@min4naganraya.sch.id'>info@min4naganraya.sch.id</a>
+            <a href='mailto:min4naganrayaaceh@gmail.com'>min4naganrayaaceh@gmail.com</a>
           </li>
           <li>
-            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/></svg>
-            <span class='num'>0800-0000-0000</span>
-          </li>
-          <li>
-            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>
-            <span class='num'>Senin–Sabtu, 07.30–13.30 WIB</span>
+            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M4 17V9a4 4 0 0 1 8 0v8'/><path d='M8 5h8a4 4 0 0 1 4 4v8H4'/><path d='M12 17v4M16 11V8h2'/></svg>
+            <span class='num'>Kode Pos 23671</span>
           </li>
         </ul>
       </div>

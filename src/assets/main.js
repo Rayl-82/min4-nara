@@ -41,7 +41,7 @@
   var triggers = document.querySelectorAll('.drop-trigger');
   triggers.forEach(function (btn) {
     btn.addEventListener('click', function (e) {
-      if (window.matchMedia('(min-width: 881px)').matches) return;
+      if (window.matchMedia('(min-width: 961px)').matches) return;
       e.preventDefault();
       var item = btn.closest('.has-drop');
       var wasOpen = item.classList.contains('open');
@@ -103,16 +103,11 @@
     var dotsWrap = carousel.querySelector('.carousel-dots');
     var prevBtn = carousel.querySelector('.carousel-prev');
     var nextBtn = carousel.querySelector('.carousel-next');
-    var counterEl = carousel.querySelector('.carousel-counter');
     var current = Math.max(0, slides.findIndex(function (s) { return s.classList.contains('is-active'); }));
     var timer = null;
     var INTERVAL = 6000;
     var isPaused = false;
     var dots = [];
-
-    function pad2(n) {
-      return n < 10 ? '0' + n : String(n);
-    }
 
     function renderDots() {
       if (!dotsWrap) return;
@@ -147,9 +142,6 @@
         dot.setAttribute('aria-selected', active ? 'true' : 'false');
       });
       current = target;
-      if (counterEl) {
-        counterEl.textContent = pad2(current + 1) + ' / ' + pad2(slides.length);
-      }
     }
 
     function stopTimer() {
@@ -177,7 +169,6 @@
       if (prevBtn) prevBtn.style.display = 'none';
       if (nextBtn) nextBtn.style.display = 'none';
       if (dotsWrap) dotsWrap.style.display = 'none';
-      if (counterEl) counterEl.style.display = 'none';
     } else {
       renderDots();
       goTo(current);
