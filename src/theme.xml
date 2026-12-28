@@ -215,7 +215,7 @@ body:not(#layout) #footer_widgets{display:none!important}
     <!-- ========== KONTEN UTAMA (Blogger Widget Blog1) ========== -->
     <div class='main-wrap'>
       <div class='container'>
-        <b:section class='main-section' id='main' name='Konten Utama' showaddelement='false'>
+        <b:section class='main-section' id='main' name='Konten Utama' showaddelement='true'>
           <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='showDateHeader'>false</b:widget-setting>
@@ -280,7 +280,7 @@ body:not(#layout) #footer_widgets{display:none!important}
                       <div class='post-card-body'>
                         <div class='post-meta'><time expr:datetime='data:post.date.iso8601'><data:post.date/></time></div>
                         <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
-                        <p class='post-snippet'><data:post.snippet/></p>
+                        <p class='post-snippet'><b:eval expr='data:post.snippets.long snippet { length: 140, links: false, linebreaks: false }'/></p>
                         <a class='read-more' expr:href='data:post.url'>
                           <span>Baca selengkapnya</span>
                           <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M5 12h14M13 6l6 6-6 6'/></svg>
