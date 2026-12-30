@@ -28,3 +28,4 @@ dist/                hasil build (upload file theme.xml dari sini)
 - Halaman statis (`/p/profil.html`, `/p/akademik.html`, dll.) tetap dikelola dari **Halaman Blogger**, jadi tautan di navbar langsung mengarah ke sana. Kalau slug berbeda, sesuaikan di `src/theme.xml` dan `src/preview.html`.
 - Aset di `src/assets/` harus di-push ke GitHub dengan tag yang sama dengan `config.json` agar jsDelivr bisa memuatnya.
 - Ukuran maksimal tema Blogger: 2.000.000 byte (build.js mengecek otomatis).
+- Daftar bug/quirk Blogger yang pernah terjadi dan solusinya ada di `TROUBLESHOOTING.md`.
