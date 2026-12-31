@@ -248,14 +248,31 @@ body:not(#layout) #footer_widgets{display:none!important}
                   </div>
                 <b:else/>
                   <b:if cond='data:view.isHomepage'>
-                    <div class='section-head'>
-                      <div>
-                        <h2 class='section-title'>Berita &amp; Pengumuman Terbaru</h2>
-                        <p class='section-sub'>Informasi akademik, agenda, dan kegiatan MIN 4 Nagan Raya</p>
+                    <div class='home-news-head'>
+                      <div class='home-news-title-row'>
+                        <svg aria-hidden='true' class='heading-accent is-left' fill='none' viewBox='0 0 50 20'>
+                          <path d='M10.5148 9.63882L28.0394 9.63883' stroke='currentColor' stroke-width='1.75249'/>
+                          <path d='M7.88618 17.5249L7.88618 1.75252M0.876221 17.5249L0.87622 1.75252' stroke='currentColor' stroke-width='1.75249'/>
+                          <line stroke='currentColor' stroke-width='1.75249' x1='4.38114' x2='4.38114' y1='19.2774' y2='0'/>
+                          <path d='M10.5149 16.6487L28.0398 16.6487' stroke='currentColor' stroke-width='1.75249'/>
+                          <path d='M10.5149 2.62878L28.0398 2.62878' stroke='currentColor' stroke-width='1.75249'/>
+                          <path d='M30.6687 17.525L30.6687 1.75255L42.0599 9.63876L30.6687 17.525Z' stroke='currentColor' stroke-width='1.75249'/>
+                          <path d='M36.1934 17.525L47.5846 9.63876L36.1934 1.75255' stroke='currentColor' stroke-width='1.75249'/>
+                        </svg>
+                        <h2 class='home-news-title'>Berita Terbaru</h2>
+                        <svg aria-hidden='true' class='heading-accent' fill='none' viewBox='0 0 50 20'>
+                          <path d='M10.5148 9.63882L28.0394 9.63883' stroke='currentColor' stroke-width='1.75249'/>
+                          <path d='M7.88618 17.5249L7.88618 1.75252M0.876221 17.5249L0.87622 1.75252' stroke='currentColor' stroke-width='1.75249'/>
+                          <line stroke='currentColor' stroke-width='1.75249' x1='4.38114' x2='4.38114' y1='19.2774' y2='0'/>
+                          <path d='M10.5149 16.6487L28.0398 16.6487' stroke='currentColor' stroke-width='1.75249'/>
+                          <path d='M10.5149 2.62878L28.0398 2.62878' stroke='currentColor' stroke-width='1.75249'/>
+                          <path d='M30.6687 17.525L30.6687 1.75255L42.0599 9.63876L30.6687 17.525Z' stroke='currentColor' stroke-width='1.75249'/>
+                          <path d='M36.1934 17.525L47.5846 9.63876L36.1934 1.75255' stroke='currentColor' stroke-width='1.75249'/>
+                        </svg>
                       </div>
-                      <a class='section-link' expr:href='data:blog.homepageUrl + "p/berita.html"'>
-                        <span>Semua berita</span>
-                        <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M5 12h14M13 6l6 6-6 6'/></svg>
+                      <a class='home-news-more' expr:href='data:blog.homepageUrl + "p/berita.html"'>
+                        <span>Selengkapnya</span>
+                        <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' viewBox='0 0 24 24'><path d='M9 6l6 6-6 6'/></svg>
                       </a>
                     </div>
                   </b:if>
@@ -267,31 +284,93 @@ body:not(#layout) #footer_widgets{display:none!important}
               <b:else/>
                 <b:include name='postList'/>
               </b:if>
-              <b:include name='nextprev'/>
+              <b:if cond='not data:view.isHomepage'>
+                <b:include name='nextprev'/>
+              </b:if>
             </b:includable>
 
             <b:includable id='postList'>
               <b:if cond='data:posts.any'>
-                <div class='post-grid'>
-                  <b:loop values='data:posts' var='post'>
-                    <article class='post-card'>
-                      <b:if cond='data:post.featuredImage'>
-                        <a class='post-thumb is-loading' expr:href='data:post.url'>
-                          <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, "16:9")' loading='lazy'/>
-                        </a>
-                      </b:if>
-                      <div class='post-card-body'>
-                        <div class='post-meta'><time expr:datetime='data:post.date.iso8601'><data:post.date/></time></div>
-                        <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
-                        <p class='post-snippet'><b:eval expr='data:post.snippets.long snippet { length: 140, links: false, linebreaks: false }'/></p>
-                        <a class='read-more' expr:href='data:post.url'>
-                          <span>Baca selengkapnya</span>
-                          <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M5 12h14M13 6l6 6-6 6'/></svg>
-                        </a>
+                <b:if cond='data:view.isHomepage'>
+                  <div class='home-news'>
+                    <div class='home-news-top'>
+                      <b:loop index='i' values='data:posts' var='post'>
+                        <b:if cond='data:i == 0'>
+                          <a class='home-lead-card is-loading' expr:href='data:post.url'>
+                            <b:if cond='data:post.featuredImage'>
+                              <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 960, "4:3")' loading='lazy'/>
+                            </b:if>
+                            <div class='home-overlay-scrim'></div>
+                            <div class='home-overlay-body'>
+                              <h3 class='home-lead-title'><data:post.title/></h3>
+                              <time class='home-card-date' expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                            </div>
+                          </a>
+                        </b:if>
+                        <b:if cond='data:i == 1 or data:i == 2'>
+                          <article class='home-side-card'>
+                            <a class='home-side-thumb is-loading' expr:href='data:post.url'>
+                              <b:if cond='data:post.featuredImage'>
+                                <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, "16:10")' loading='lazy'/>
+                              </b:if>
+                            </a>
+                            <div class='home-side-body'>
+                              <h3 class='home-side-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+                              <time class='home-card-date' expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                              <p class='home-side-snippet'><b:eval expr='data:post.snippets.long snippet { length: 120, links: false, linebreaks: false }'/></p>
+                            </div>
+                          </article>
+                        </b:if>
+                      </b:loop>
+                    </div>
+
+                    <div class='home-news-strip'>
+                      <button aria-label='Berita sebelumnya' class='home-strip-arrow is-prev' type='button'>
+                        <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' viewBox='0 0 24 24'><path d='M15 18l-6-6 6-6'/></svg>
+                      </button>
+                      <div class='home-news-strip-track'>
+                        <b:loop index='i' values='data:posts' var='post'>
+                          <b:if cond='data:i &gt;= 3'>
+                            <a class='home-strip-card is-loading' expr:href='data:post.url'>
+                              <b:if cond='data:post.featuredImage'>
+                                <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 480, "16:10")' loading='lazy'/>
+                              </b:if>
+                              <div class='home-overlay-scrim'></div>
+                              <div class='home-overlay-body'>
+                                <h3 class='home-strip-title'><data:post.title/></h3>
+                                <time class='home-card-date' expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                              </div>
+                            </a>
+                          </b:if>
+                        </b:loop>
                       </div>
-                    </article>
-                  </b:loop>
-                </div>
+                      <button aria-label='Berita berikutnya' class='home-strip-arrow is-next' type='button'>
+                        <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' viewBox='0 0 24 24'><path d='M9 6l6 6-6 6'/></svg>
+                      </button>
+                    </div>
+                  </div>
+                <b:else/>
+                  <div class='post-grid'>
+                    <b:loop values='data:posts' var='post'>
+                      <article class='post-card'>
+                        <b:if cond='data:post.featuredImage'>
+                          <a class='post-thumb is-loading' expr:href='data:post.url'>
+                            <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, "16:9")' loading='lazy'/>
+                          </a>
+                        </b:if>
+                        <div class='post-card-body'>
+                          <div class='post-meta'><time expr:datetime='data:post.date.iso8601'><data:post.date/></time></div>
+                          <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+                          <p class='post-snippet'><b:eval expr='data:post.snippets.long snippet { length: 140, links: false, linebreaks: false }'/></p>
+                          <a class='read-more' expr:href='data:post.url'>
+                            <span>Baca selengkapnya</span>
+                            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M5 12h14M13 6l6 6-6 6'/></svg>
+                          </a>
+                        </div>
+                      </article>
+                    </b:loop>
+                  </div>
+                </b:if>
               <b:else/>
                 <div class='empty-state'>
                   <h2>Belum ada tulisan</h2>

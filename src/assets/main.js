@@ -98,7 +98,7 @@
 
   /* ---------- Loading state gambar kartu posting ---------- */
   function bindThumbLoad(root) {
-    (root || document).querySelectorAll('.post-thumb').forEach(function (frame) {
+    (root || document).querySelectorAll('.post-thumb, .home-lead-card, .home-side-thumb, .home-strip-card').forEach(function (frame) {
       var img = frame.querySelector('img');
       if (!img) {
         frame.classList.remove('is-loading');
@@ -787,6 +787,82 @@
         renderRelatedNews(liveRelatedMount, posts, currentPageUrl);
       })
       .catch(function () { /* Biarkan tersembunyi bila gagal */ });
+  }
+
+  /* ---------- Strip scroll horizontal Berita Terbaru di Beranda ---------- */
+  document.querySelectorAll('.home-news-strip').forEach(function (strip) {
+    var track = strip.querySelector('.home-news-strip-track');
+    var prev = strip.querySelector('.home-strip-arrow.is-prev');
+    var next = strip.querySelector('.home-strip-arrow.is-next');
+    if (!track || !track.children.length) {
+      strip.hidden = true;
+      return;
+    }
+
+    function updateArrows() {
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 4) {
+        if (prev) prev.classList.add('is-disabled');
+        if (next) next.classList.add('is-disabled');
+        return;
+      }
+      if (prev) prev.classList.toggle('is-disabled', track.scrollLeft <= 4);
+      if (next) next.classList.toggle('is-disabled', track.scrollLeft >= maxScroll - 4);
+    }
+
+    function stepBy(dir) {
+      var firstCard = track.firstElementChild;
+      var cardWidth = firstCard ? firstCard.getBoundingClientRect().width + 18 : track.clientWidth * 0.75;
+      track.scrollBy({ left: dir * cardWidth * 2, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
+
+    if (prev) prev.addEventListener('click', function () { stepBy(-1); });
+    if (next) next.addEventListener('click', function () { stepBy(1); });
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows, { passive: true });
+    updateArrows();
+  });
+
+  /* Isi otomatis judul kartu beranda yang kosong di Blogger */
+  var homeNewsEl = document.querySelector('.home-news');
+  if (homeNewsEl) {
+    var emptyTitles = Array.prototype.slice.call(
+      homeNewsEl.querySelectorAll('.home-lead-title, .home-side-title a, .home-strip-title')
+    ).filter(function (el) { return !cleanText(el.textContent); });
+    if (emptyTitles.length) {
+      fetchBloggerFeed('', { 'max-results': 20 })
+        .then(function (data) {
+          var entries = (data && data.feed && data.feed.entry) || [];
+          var byUrl = {};
+          entries.forEach(function (e) {
+            var p = normalizeEntry(e, '');
+            try {
+              var key = new URL(p.url, window.location.origin).pathname;
+              byUrl[key] = p;
+            } catch (err) { /* ignore */ }
+          });
+          homeNewsEl.querySelectorAll('a[href]').forEach(function (anchor) {
+            var pathname = '';
+            try { pathname = new URL(anchor.href, window.location.origin).pathname; } catch (err) { return; }
+            var matched = byUrl[pathname];
+            if (!matched) return;
+            var heading = anchor.matches('.home-side-title a')
+              ? anchor
+              : anchor.querySelector('.home-lead-title, .home-strip-title');
+            if (heading && !cleanText(heading.textContent)) {
+              heading.textContent = matched.title;
+            }
+            var card = anchor.closest('.home-side-card');
+            if (card) {
+              var snip = card.querySelector('.home-side-snippet');
+              if (snip && matched.snippet && cleanText(snip.textContent).indexOf(matched.title.replace(/…$/, '')) === 0) {
+                snip.textContent = matched.snippet;
+              }
+            }
+          });
+        })
+        .catch(function () { /* silent fallback */ });
+    }
   }
 
   /* ---------- Tahun di footer ---------- */
