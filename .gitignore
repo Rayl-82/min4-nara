@@ -16,7 +16,6 @@ node_modules/
 .claude/
 .codex/
 .cursor/
-AGENTS.md
 CLAUDE.md
 GEMINI.md
 
