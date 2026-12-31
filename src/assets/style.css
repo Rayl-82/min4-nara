@@ -777,6 +777,297 @@ body.has-hero .site-header:not(.scrolled) .nav-toggle:hover {
   .post-body .info-table td { padding: 10px 12px; }
 }
 
+/* ---------- Halaman Daftar Berita (/p/berita.html) ---------- */
+body.berita-list-view .single-post {
+  max-width: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+body.berita-list-view .single-post > .post-meta,
+body.berita-list-view .single-post > .article-meta-row,
+body.berita-list-view .single-post > .post-labels {
+  display: none;
+}
+body.berita-list-view .single-post > .post-title {
+  font-size: clamp(28px, 3.6vw, 38px);
+  margin: 0 0 8px;
+}
+body.berita-list-view .single-post > .post-body {
+  margin-top: 0;
+}
+.berita-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.berita-intro {
+  color: var(--ink-muted);
+  font-size: 16px;
+  margin: 0;
+  max-width: 58ch;
+}
+.berita-count {
+  font-size: 14px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.berita-layout {
+  display: grid;
+  gap: var(--space-6);
+}
+.post-card-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  padding: 12px;
+}
+.post-card-featured .post-thumb {
+  height: 100%;
+  min-height: 290px;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--r-card) - 12px);
+}
+.post-card-featured .post-card-body {
+  padding: 20px 24px 20px 28px;
+  justify-content: center;
+}
+.berita-app .post-card-featured .post-title {
+  font-size: clamp(23px, 2.7vw, 31px);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+.berita-app .post-card-featured .post-snippet {
+  font-size: 15.5px;
+  line-height: 1.62;
+  margin: 0 0 22px;
+  flex: 0 0 auto;
+}
+.berita-app .post-card-featured .read-more {
+  margin-top: 0;
+  font-size: 14.5px;
+}
+.berita-skeleton-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 12px;
+  margin-bottom: var(--space-6);
+}
+.berita-skeleton-featured .berita-skeleton-thumb {
+  min-height: 280px;
+  border-radius: calc(var(--r-card) - 12px);
+}
+.berita-skeleton-featured .berita-skeleton-body {
+  align-content: center;
+  padding: 16px 12px;
+}
+@media (max-width: 960px) {
+  .post-card-featured,
+  .berita-skeleton-featured {
+    grid-template-columns: 1fr;
+  }
+  .post-card-featured .post-thumb,
+  .berita-skeleton-featured .berita-skeleton-thumb {
+    min-height: 0;
+    height: auto;
+  }
+  .post-card-featured .post-card-body {
+    padding: 18px 8px 10px;
+  }
+}
+.berita-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+.berita-label-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease),
+              border-color var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease);
+}
+.berita-label-btn:hover {
+  border-color: var(--giok);
+  color: var(--giok);
+}
+.berita-label-btn.is-active {
+  background: var(--giok);
+  border-color: var(--giok);
+  color: var(--kapur);
+}
+.berita-app a {
+  text-decoration: none;
+}
+.berita-app .post-title {
+  margin-top: 0;
+  font-size: 19px;
+  line-height: 1.25;
+}
+.berita-app .post-title a {
+  color: var(--ink);
+}
+.berita-app .post-title a:hover {
+  color: var(--giok);
+}
+.berita-app .post-snippet {
+  margin: 0 0 16px;
+}
+.berita-app .post-thumb img {
+  margin: 0;
+  border-radius: 0;
+}
+.berita-app .post-card-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.berita-app .post-card-labels span {
+  background: var(--giok-tint);
+  color: var(--giok);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.berita-footer-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+}
+.berita-skeleton-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: var(--p-card);
+}
+.berita-skeleton-thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-card-inner);
+  background: linear-gradient(90deg, var(--giok-tint) 25%, #EEF6F3 50%, var(--giok-tint) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+}
+.berita-skeleton-body {
+  padding: 16px 8px 10px;
+  display: grid;
+  gap: 10px;
+}
+.berita-skeleton-body .skeleton-line.title { height: 20px; width: 92%; }
+.berita-skeleton-body .skeleton-line.meta { height: 12px; width: 38%; }
+
+/* ---------- Detail Berita & Berita Lainnya ---------- */
+.post-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--giok);
+  margin-bottom: 20px;
+}
+.post-back svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--t-fast) var(--ease);
+}
+.post-back:hover svg {
+  transform: translateX(-3px);
+}
+.article-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.article-meta-row .post-meta {
+  margin-bottom: 0;
+}
+.copy-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--r-btn);
+  border: 1px solid var(--line-strong);
+  background: var(--kapur);
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease),
+              background var(--t-fast) var(--ease);
+}
+.copy-link-btn svg { width: 14px; height: 14px; }
+.copy-link-btn:hover {
+  border-color: var(--giok);
+  color: var(--giok);
+}
+.copy-link-btn.is-copied {
+  background: var(--giok-tint);
+  border-color: var(--giok);
+  color: var(--giok);
+}
+.post-body img {
+  max-width: 100%;
+  height: auto;
+}
+.post-body .separator a {
+  display: inline-block;
+  margin-inline: 0 !important;
+}
+.related-news {
+  max-width: var(--container);
+  margin: var(--space-16) auto 0;
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--line);
+}
+.related-news .section-head {
+  margin-bottom: var(--space-6);
+}
+.related-news .section-title {
+  font-size: clamp(22px, 2.6vw, 26px);
+  margin: 0;
+}
+.berita-detail-loading {
+  display: grid;
+  gap: 14px;
+  padding: 8px 0;
+}
+.berita-detail-loading .skeleton-line.hero-line {
+  height: 36px;
+  width: 86%;
+}
+.berita-detail-loading .skeleton-line.cover {
+  height: 260px;
+  border-radius: var(--r-card-inner);
+  margin: 8px 0;
+}
+
 /* ---------- Pager & Komentar ---------- */
 .pager {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;

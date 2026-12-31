@@ -119,7 +119,10 @@ body:not(#layout) #footer_widgets{display:none!important}
             </div>
           </li>
 
-          <li><a class='nav-link' expr:href='data:blog.homepageUrl + "p/berita.html"'>Berita</a></li>
+          <li>
+            <b:class cond='data:view.isPost' name='active'/>
+            <a class='nav-link' expr:href='data:blog.homepageUrl + "p/berita.html"'>Berita</a>
+          </li>
           <li><a class='nav-link' expr:href='data:blog.homepageUrl + "p/galeri.html"'>Galeri</a></li>
         </ul>
 
@@ -300,7 +303,21 @@ body:not(#layout) #footer_widgets{display:none!important}
             <b:includable id='post'>
               <b:loop values='data:posts' var='post'>
                 <article class='single-post'>
-                  <div class='post-meta'><time expr:datetime='data:post.date.iso8601'><data:post.date/></time></div>
+                  <b:if cond='data:view.isPost'>
+                    <a class='post-back' expr:href='data:blog.homepageUrl + "p/berita.html"'>
+                      <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M19 12H5M11 6l-6 6 6 6'/></svg>
+                      <span>Kembali ke Berita</span>
+                    </a>
+                  </b:if>
+                  <div class='article-meta-row'>
+                    <div class='post-meta'><time expr:datetime='data:post.date.iso8601'><data:post.date/></time></div>
+                    <b:if cond='data:view.isPost'>
+                      <button class='copy-link-btn' type='button'>
+                        <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' viewBox='0 0 24 24'><path d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/><path d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/></svg>
+                        <span>Salin tautan</span>
+                      </button>
+                    </b:if>
+                  </div>
                   <h1 class='post-title'><data:post.title/></h1>
                   <b:if cond='data:post.labels.any'>
                     <div class='post-labels'>
@@ -314,6 +331,9 @@ body:not(#layout) #footer_widgets{display:none!important}
                     <b:include name='commentPicker'/>
                   </b:if>
                 </article>
+                <b:if cond='data:view.isPost'>
+                  <section aria-label='Berita lainnya' class='related-news' hidden='hidden' id='related-news'></section>
+                </b:if>
               </b:loop>
             </b:includable>
 

@@ -13,7 +13,7 @@ Panduan lengkap untuk developer maupun AI agent agar dapat melanjutkan pengemban
   ```text
   https://cdn.jsdelivr.net/gh/Rayl-82/min4-nara@<tag>/src/assets/...
   ```
-- **Tag rilis terakhir di `config.json`:** `v1.0.5` (update `carousel3.jpeg` & tambahkan `AGENTS.md`)
+- **Tag rilis terakhir di `config.json`:** `v1.0.6` (tab Berita otomatis + featured card 3 kolom + detail berita)
 - **Tanpa bundler / dependensi:** murni HTML/XML, CSS, Vanilla JS, dan Node.js built-in (`build.js`, `scripts/preview.js`). Jangan menambah React/Vite/Tailwind/npm dependencies kecuali diminta.
 
 ---
@@ -41,6 +41,8 @@ min4-nara/
 │   ├── theme.xml              # Sumber utama template Blogger XML (punya marker build)
 │   ├── preview.html           # Preview lokal beranda (sinkron dengan src/theme.xml)
 │   ├── preview-profil.html    # Preview lokal halaman Profil
+│   ├── preview-berita.html    # Preview lokal daftar Berita (live JSONP feed)
+│   ├── preview-berita-detail.html # Preview lokal detail Berita (live JSONP feed)
 │   └── assets/                # Semua aset yang di-load Blogger lewat jsDelivr
 │       ├── style.css          # Design system, layout, komponen .post-body
 │       ├── main.js            # Header scroll, drawer, dropdown, carousel, search, loader
@@ -48,7 +50,8 @@ min4-nara/
 │           ├── logo.png       # Logo resmi PNG transparan (1254x1254)
 │           └── carousel/      # carousel1.jpeg .. carousel8.jpeg
 ├── pages/
-│   └── profil.html            # Snippet HTML murni untuk copy-paste ke Blogger -> Halaman -> Profil
+│   ├── profil.html            # Snippet HTML murni untuk copy-paste ke Blogger -> Halaman -> Profil
+│   └── berita.html            # Snippet mount <div id="berita-root"> untuk Blogger -> Halaman -> Berita
 ├── scripts/
 │   └── preview.js             # Server statis lokal (http://localhost:5173/)
 ├── build.js                   # Ganti marker build + validasi XML -> dist/theme.xml
@@ -247,13 +250,13 @@ Setelah push:
 | Akademik | `/p/akademik.html` | Kosong di Blogger |
 | Prestasi | `/p/prestasi.html` | Kosong di Blogger |
 | Ekstrakurikuler | `/p/ekstrakurikuler.html` | Kosong di Blogger |
-| Berita | `/p/berita.html` | Kosong di Blogger *(kandidat bagus: auto-load feed JSON Blogger via `main.js`)* |
+| Berita | `/p/berita.html` | Otomatis load JSON feed Blogger (`main.js`): 1 featured card (3 kolom) + grid 3 kolom + detail berita (`Kembali ke Berita`, `Salin tautan`, `Berita Lainnya`) |
 
 ### Perubahan Lokal Belum Di-commit
-- Tidak ada (sinkron di `v1.0.5`).
+- Tidak ada (sinkron di `v1.0.6`).
 
 ### Ide Langkah Selanjutnya (Prioritas)
-1. Upload `dist/theme.xml` (`v1.0.5`) + paste `pages/profil.html` ke Blogger → Halaman → Profil (lengkapi data `[...]`).
-2. Buat halaman `/p/berita.html` otomatis menampilkan daftar semua postingan dari JSON feed Blogger (`/feeds/posts/default?alt=json`) agar tidak pernah kosong.
+1. Upload `dist/theme.xml` (`v1.0.6`) ke Blogger → Tema → ▾ → Pulihkan, paste `pages/profil.html` ke Halaman `Profil` (lengkapi `[...]`), dan paste `pages/berita.html` ke Halaman `Berita` *(opsional, karena `main.js` juga auto-mount di `/p/berita.html`)*.
+2. Isi judul 4 postingan terbaru yang masih kosong di menu **Postingan** Blogger.
 3. Buat template HTML siap paste di `pages/` untuk `akademik.html`, `prestasi.html`, `ekstrakurikuler.html`, dan rapikan tampilan `struktur-organisasi.html` / `galeri.html` / `download.html` jika diperlukan.
 4. *(Opsional)* Kompres `logo.png` (`438 KB`) dan foto carousel besar (mis. `carousel5.jpeg`, `576 KB`) ke WebP/ukuran optimal agar muat halaman lebih cepat.

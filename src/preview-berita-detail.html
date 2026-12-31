@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Berita — Preview MIN 4 Nagan Raya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+  <link href="assets/style.css" rel="stylesheet">
+</head>
+<body class="item-view">
+  <a class="skip-link" href="#content">Lewati ke konten</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a class="brand" href="preview.html" aria-label="Beranda MIN 4 Nagan Raya">
+        <img class="brand-logo" src="assets/images/logo.png" alt="Logo MIN 4 Nagan Raya" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-title">MIN 4 Nagan Raya</span>
+          <span class="brand-sub">Madrasah Ibtidaiyah Negeri</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <div class="drawer-head">
+          <span class="drawer-title">Menu</span>
+          <button class="icon-btn drawer-close" type="button" aria-label="Tutup menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <ul class="nav-list">
+          <li><a class="nav-link" href="preview.html">Beranda</a></li>
+
+          <li class="has-drop">
+            <button class="nav-link drop-trigger" type="button" aria-expanded="false">
+              <span>Tentang</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown">
+              <a href="preview-profil.html">Profil Sekolah</a>
+              <a href="https://www.min4naganraya.sch.id/p/struktur-organisasi.html">Struktur Organisasi</a>
+            </div>
+          </li>
+
+          <li class="has-drop">
+            <button class="nav-link drop-trigger" type="button" aria-expanded="false">
+              <span>Akademik</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown">
+              <a href="https://www.min4naganraya.sch.id/p/akademik.html">Program Akademik</a>
+              <a href="https://www.min4naganraya.sch.id/p/prestasi.html">Prestasi</a>
+              <a href="https://www.min4naganraya.sch.id/p/ekstrakurikuler.html">Ekstrakurikuler</a>
+              <a href="https://www.min4naganraya.sch.id/p/download.html">Kerjasama</a>
+            </div>
+          </li>
+
+          <li class="active"><a class="nav-link" href="preview-berita.html">Berita</a></li>
+          <li><a class="nav-link" href="https://www.min4naganraya.sch.id/p/galeri.html">Galeri</a></li>
+        </ul>
+
+        <form class="nav-search mobile-search" action="https://www.min4naganraya.sch.id/search" method="get" role="search">
+          <label class="sr-only" for="searchInputMobile">Cari berita dan pengumuman</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="searchInputMobile" type="search" name="q" placeholder="Cari berita..." autocomplete="off">
+        </form>
+
+        <a class="btn btn-cta mobile-cta" href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <form class="nav-search desktop-search" action="https://www.min4naganraya.sch.id/search" method="get" role="search">
+          <label class="sr-only" for="searchInputDesktop">Cari berita dan pengumuman</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="searchInputDesktop" type="search" name="q" placeholder="Cari..." autocomplete="off">
+          <button class="search-submit" type="submit" aria-label="Jalankan pencarian">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+
+        <a class="btn btn-cta desktop-cta" href="#kontak">Kontak</a>
+
+        <button class="icon-btn nav-toggle" type="button" aria-controls="mainNav" aria-label="Buka menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-backdrop"></div>
+
+  <main id="content">
+    <div class="main-wrap">
+      <div class="container">
+        <article class="single-post" id="berita-detail-root" data-feed-base="https://www.min4naganraya.sch.id" data-berita-href="preview-berita.html" data-detail-href="preview-berita-detail.html"></article>
+        <section class="related-news" id="related-news" data-berita-href="preview-berita.html" aria-label="Berita lainnya" hidden></section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="kontak">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <img class="brand-logo" src="assets/images/logo.png" alt="Logo MIN 4 Nagan Raya" width="44" height="44">
+          <h3>MIN 4 Nagan Raya</h3>
+        </div>
+        <p class="footer-desc">Informasi, Berita, Kegiatan, Prestasi, dan Dokumentasi MIN 4 Nagan Raya.</p>
+      </div>
+
+      <div>
+        <h3>Tautan</h3>
+        <ul class="footer-links">
+          <li><a href="preview-profil.html">Profil Sekolah</a></li>
+          <li><a href="https://www.min4naganraya.sch.id/p/struktur-organisasi.html">Struktur Organisasi</a></li>
+          <li><a href="https://www.min4naganraya.sch.id/p/akademik.html">Program Akademik</a></li>
+          <li><a href="https://www.min4naganraya.sch.id/p/prestasi.html">Prestasi</a></li>
+          <li><a href="https://www.min4naganraya.sch.id/p/ekstrakurikuler.html">Ekstrakurikuler</a></li>
+          <li><a href="https://www.min4naganraya.sch.id/p/download.html">Kerjasama</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Kontak</h3>
+        <ul class="footer-contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Jl. Nasional Jeuram–Beutong, Keude Neulop, Seunagan Timur, Nagan Raya</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+            <a href="mailto:min4naganrayaaceh@gmail.com">min4naganrayaaceh@gmail.com</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V9a4 4 0 0 1 8 0v8"/><path d="M8 5h8a4 4 0 0 1 4 4v8H4"/><path d="M12 17v4M16 11V8h2"/></svg>
+            <span class="num">Kode Pos 23671</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span class="num">&copy; <span id="year">2026</span> MIN 4 Nagan Raya</span>
+      <span>Situs resmi madrasah</span>
+    </div>
+  </footer>
+
+  <script defer src="assets/main.js"></script>
+</body>
+</html>
