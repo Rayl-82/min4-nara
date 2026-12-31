@@ -146,37 +146,46 @@ button, input { font-family: var(--font-body); }
 .icon-btn svg { width: 22px; height: 22px; display: block; }
 
 /* ---------- Navbar: Overlay di atas carousel, terlepas saat di-scroll ---------- */
+/* Blur & background ditaruh di ::before agar .site-header tidak menjebak drawer position:fixed */
 .site-header {
   position: sticky; top: 0; left: 0; right: 0; z-index: 60;
-  background: rgba(245, 250, 248, 0.94);
   color: var(--ink);
+  transition: color var(--t-med) var(--ease);
+}
+.site-header::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: rgba(245, 250, 248, 0.94);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: background var(--t-med) var(--ease),
-              color var(--t-med) var(--ease),
               border-color var(--t-med) var(--ease),
               box-shadow var(--t-med) var(--ease),
               backdrop-filter var(--t-med) var(--ease);
 }
-.site-header.scrolled {
+.site-header.scrolled::before {
   box-shadow: var(--shadow-nav);
 }
 
 /* Homepage sebelum scroll: benar-benar menyatu tanpa garis / band */
 body.has-hero .site-header {
   position: fixed;
+  color: var(--kapur);
+}
+body.has-hero .site-header::before {
   background: transparent;
   border-bottom: 0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   box-shadow: none;
-  color: var(--kapur);
 }
 /* Homepage setelah scroll: terlepas menjadi navbar solid terang */
 body.has-hero .site-header.scrolled {
-  background: rgba(245, 250, 248, 0.95);
   color: var(--ink);
+}
+body.has-hero .site-header.scrolled::before {
+  background: rgba(245, 250, 248, 0.95);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -342,8 +351,10 @@ body.has-hero .site-header:not(.scrolled) .nav-toggle:hover {
   background: rgba(245, 250, 248, 0.16); color: #FFFFFF;
 }
 .nav-backdrop {
-  display: none; position: fixed; inset: 0; z-index: 65;
-  background: rgba(8, 37, 30, 0.52); backdrop-filter: blur(2px);
+  display: none; position: fixed; inset: 0; z-index: 55;
+  background: rgba(8, 37, 30, 0.52);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 
 /* ---------- Hero Carousel ---------- */
@@ -528,6 +539,7 @@ body.has-hero .site-header:not(.scrolled) .nav-toggle:hover {
   position: relative; display: block;
   aspect-ratio: 16 / 9;
   border-radius: var(--r-card-inner);
+  border: 1px solid var(--line);
   overflow: hidden;
   background: var(--giok-tint);
 }
@@ -823,18 +835,30 @@ body.berita-list-view .single-post > .post-body {
 }
 .post-card-featured {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 0;
   align-items: stretch;
   padding: 12px;
+  overflow: hidden;
 }
 .post-card-featured .post-thumb {
+  width: 100%;
   height: 100%;
-  min-height: 290px;
-  aspect-ratio: 16 / 9;
+  min-height: 260px;
+  max-height: 400px;
+  aspect-ratio: auto;
+  overflow: hidden;
   border-radius: calc(var(--r-card) - 12px);
 }
+.post-card-featured .post-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
 .post-card-featured .post-card-body {
+  min-width: 0;
   padding: 20px 24px 20px 28px;
   justify-content: center;
 }
@@ -856,19 +880,24 @@ body.berita-list-view .single-post > .post-body {
 }
 .berita-skeleton-featured {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 18px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-card);
   padding: 12px;
   margin-bottom: var(--space-6);
+  overflow: hidden;
 }
 .berita-skeleton-featured .berita-skeleton-thumb {
-  min-height: 280px;
+  width: 100%;
+  min-height: 260px;
+  max-height: 400px;
+  aspect-ratio: auto;
   border-radius: calc(var(--r-card) - 12px);
 }
 .berita-skeleton-featured .berita-skeleton-body {
+  min-width: 0;
   align-content: center;
   padding: 16px 12px;
 }
@@ -880,7 +909,9 @@ body.berita-list-view .single-post > .post-body {
   .post-card-featured .post-thumb,
   .berita-skeleton-featured .berita-skeleton-thumb {
     min-height: 0;
+    max-height: none;
     height: auto;
+    aspect-ratio: 16 / 9;
   }
   .post-card-featured .post-card-body {
     padding: 18px 8px 10px;
@@ -1180,16 +1211,24 @@ body:not(#layout) #footer_widgets {
   .desktop-search, .desktop-cta { display: none; }
   .nav-toggle { display: inline-flex; }
   .main-nav {
-    position: fixed; top: 0; right: 0; bottom: 0; width: min(86vw, 330px);
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(86vw, 330px);
+    height: 100vh; height: 100dvh;
     background: var(--kapur); color: var(--ink);
-    z-index: 80; padding: 18px 16px 28px;
+    z-index: 90; padding: 18px 16px 28px;
     display: flex; flex-direction: column; align-items: stretch; gap: 16px;
     transform: translateX(100%);
     transition: transform var(--t-med) var(--ease);
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     box-shadow: -12px 0 36px rgba(8, 37, 30, 0.18);
   }
   .main-nav.open { transform: translateX(0); }
+  body.nav-open .site-header > .navbar > .brand,
+  body.nav-open .site-header > .navbar > .nav-actions {
+    opacity: 0.35;
+    pointer-events: none;
+  }
   .drawer-head {
     display: flex; align-items: center; justify-content: space-between;
     padding-bottom: 12px; border-bottom: 1px solid var(--line);

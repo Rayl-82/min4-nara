@@ -13,7 +13,7 @@ Panduan lengkap untuk developer maupun AI agent agar dapat melanjutkan pengemban
   ```text
   https://cdn.jsdelivr.net/gh/Rayl-82/min4-nara@<tag>/src/assets/...
   ```
-- **Tag rilis terakhir di `config.json`:** `v1.0.6` (tab Berita otomatis + featured card 3 kolom + detail berita)
+- **Tag rilis terakhir di `config.json`:** `v1.0.7` (fix mobile drawer stacking & featured Berita overflow)
 - **Tanpa bundler / dependensi:** murni HTML/XML, CSS, Vanilla JS, dan Node.js built-in (`build.js`, `scripts/preview.js`). Jangan menambah React/Vite/Tailwind/npm dependencies kecuali diminta.
 
 ---
@@ -253,10 +253,10 @@ Setelah push:
 | Berita | `/p/berita.html` | Otomatis load JSON feed Blogger (`main.js`): 1 featured card (3 kolom) + grid 3 kolom + detail berita (`Kembali ke Berita`, `Salin tautan`, `Berita Lainnya`) |
 
 ### Perubahan Lokal Belum Di-commit
-- Tidak ada (sinkron di `v1.0.6`).
+- Tidak ada (sinkron di `v1.0.7`).
 
 ### Ide Langkah Selanjutnya (Prioritas)
-1. Upload `dist/theme.xml` (`v1.0.6`) ke Blogger → Tema → ▾ → Pulihkan, paste `pages/profil.html` ke Halaman `Profil` (lengkapi `[...]`), dan paste `pages/berita.html` ke Halaman `Berita` *(opsional, karena `main.js` juga auto-mount di `/p/berita.html`)*.
+1. Upload `dist/theme.xml` (`v1.0.7`) ke Blogger → Tema → ▾ → Pulihkan, paste `pages/profil.html` ke Halaman `Profil` (lengkapi `[...]`), dan paste `pages/berita.html` ke Halaman `Berita` *(opsional, karena `main.js` juga auto-mount di `/p/berita.html`)*.
 2. Isi judul 4 postingan terbaru yang masih kosong di menu **Postingan** Blogger.
 3. Buat template HTML siap paste di `pages/` untuk `akademik.html`, `prestasi.html`, `ekstrakurikuler.html`, dan rapikan tampilan `struktur-organisasi.html` / `galeri.html` / `download.html` jika diperlukan.
 4. *(Opsional)* Kompres `logo.png` (`438 KB`) dan foto carousel besar (mis. `carousel5.jpeg`, `576 KB`) ke WebP/ukuran optimal agar muat halaman lebih cepat.

@@ -289,19 +289,26 @@
     return cut.replace(/[,:;.\s-]+$/, '') + '…';
   }
 
-  function extractTitleFromHtml(html) {
+  function extractHeadingCandidate(html) {
     if (!html) return '';
     var doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.body.querySelectorAll('br').forEach(function (br) { br.replaceWith(' '); });
     var candidates = doc.body.querySelectorAll('h1, h2, h3, h4, b, strong, p, div');
     for (var i = 0; i < candidates.length; i++) {
       var el = candidates[i];
       if (el.tagName === 'DIV' && el.querySelector('p, h1, h2, h3, h4, div, table')) continue;
       var txt = cleanText(el.textContent);
       if (txt.length >= 12) {
-        return truncateAtWord(txt, 110);
+        return txt;
       }
     }
-    var full = cleanText(doc.body.textContent);
+    return '';
+  }
+
+  function extractTitleFromHtml(html) {
+    var candidate = extractHeadingCandidate(html);
+    if (candidate) return truncateAtWord(candidate, 110);
+    var full = extractPlainText(html);
     return full ? truncateAtWord(full, 110) : '';
   }
 
@@ -309,6 +316,11 @@
     if (!html) return '';
     var doc = new DOMParser().parseFromString(html, 'text/html');
     doc.body.querySelectorAll('script, style').forEach(function (n) { n.remove(); });
+    doc.body.querySelectorAll('br').forEach(function (br) { br.replaceWith(' '); });
+    doc.body.querySelectorAll('p, div, li, h1, h2, h3, h4, h5, h6, tr, blockquote').forEach(function (el) {
+      el.insertAdjacentText('beforebegin', ' ');
+      el.insertAdjacentText('afterend', ' ');
+    });
     return cleanText(doc.body.textContent);
   }
 
@@ -318,10 +330,11 @@
     var rawHtml = (entry.content && entry.content.$t) || (entry.summary && entry.summary.$t) || '';
     var rawTitle = cleanText(entry.title && entry.title.$t);
     var derivedTitle = !rawTitle;
-    var title = rawTitle || extractTitleFromHtml(rawHtml) || 'Berita MIN 4 Nagan Raya';
+    var fullCandidate = derivedTitle ? extractHeadingCandidate(rawHtml) : '';
+    var title = rawTitle || (fullCandidate ? truncateAtWord(fullCandidate, 110) : extractTitleFromHtml(rawHtml)) || 'Berita MIN 4 Nagan Raya';
     var plain = extractPlainText(rawHtml);
-    if (derivedTitle && title && plain.indexOf(title.replace(/…$/, '')) === 0) {
-      plain = cleanText(plain.slice(title.replace(/…$/, '').length));
+    if (derivedTitle && fullCandidate && plain.toLowerCase().indexOf(fullCandidate.toLowerCase()) === 0) {
+      plain = cleanText(plain.slice(fullCandidate.length));
     }
     var snippet = plain ? truncateAtWord(plain, 140) : '';
     var featuredSnippet = plain ? truncateAtWord(plain, 240) : '';
